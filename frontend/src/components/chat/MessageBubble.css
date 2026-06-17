@@ -1,0 +1,131 @@
+.message {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 88%;
+}
+
+.message--user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message--assistant {
+  align-self: flex-start;
+}
+
+.message__avatar {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.message--user .message__avatar {
+  background: var(--accent-muted);
+  color: var(--accent-hover);
+}
+
+.message--assistant .message__avatar {
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+}
+
+.message__body {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.message--user .message__body {
+  background: linear-gradient(135deg, #312e81, #3730a3);
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.message--error .message__body {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: var(--danger-bg);
+}
+
+.message__header {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.message--user .message__header {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.message__body p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.message__typing {
+  display: flex;
+  gap: 4px;
+  padding: 0.25rem 0;
+}
+
+.message__typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: bounce 1.2s ease infinite;
+}
+
+.message__typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.message__typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.message__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+}
+
+.message--user .message__sources {
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+.source-chip {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-muted);
+  color: var(--accent-hover);
+}
+
+@keyframes bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}

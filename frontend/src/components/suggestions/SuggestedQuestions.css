@@ -1,0 +1,36 @@
+.suggestions__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.suggestions__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.suggestions__btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-muted);
+}
+
+.suggestions__btn svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.suggestions__btn:hover:not(:disabled) svg {
+  color: var(--accent-hover);
+}

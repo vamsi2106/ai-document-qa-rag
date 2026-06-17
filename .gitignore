@@ -1,0 +1,11 @@
+venv/
+.env
+__pycache__/
+chroma_db/
+frontend/node_modules/
+frontend/dist/
+.git/
+PROJECT-2-*.md
+.pytest_cache/
+htmlcov/
+.coverage

@@ -1,0 +1,48 @@
+.composer {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1.1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.composer input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.composer input::placeholder {
+  color: var(--text-muted);
+}
+
+.composer input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-muted);
+}
+
+.composer button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.composer button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.composer button:active:not(:disabled) {
+  transform: scale(0.96);
+}
