@@ -35,10 +35,21 @@ def _get_db() -> Chroma:
         return _db
 
 
+def close_chroma_store(store: Chroma | None) -> None:
+    """Close underlying Chroma client so SQLite files can be deleted or rewritten."""
+    if store is None:
+        return
+    try:
+        store._client.close()
+    except Exception:
+        pass
+
+
 def close_db() -> None:
     """Release Chroma/SQLite handles before ingest deletes chroma_db/."""
     global _db
     with _db_lock:
+        close_chroma_store(_db)
         _db = None
 
 

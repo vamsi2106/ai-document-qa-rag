@@ -15,7 +15,7 @@ from backend.config import (
     EMBEDDING_MODEL,
     RATE_LIMIT_PAUSE_SEC,
 )
-from backend.services.rag import close_db, reload_db
+from backend.services.rag import close_chroma_store, close_db, reload_db
 
 ProgressCallback = Callable[..., None]
 
@@ -84,49 +84,52 @@ def run_ingest(on_progress: ProgressCallback | None = None) -> dict:
         chunks_done=0,
     )
 
+    close_db()
     if CHROMA_DIR.exists():
-        close_db()
         shutil.rmtree(CHROMA_DIR)
 
     embedder = GoogleGenerativeAIEmbeddings(model=EMBEDDING_MODEL)
     db = None
     total_batches = max(1, (len(chunks) + EMBED_BATCH - 1) // EMBED_BATCH)
 
-    for batch_idx, i in enumerate(range(0, len(chunks), EMBED_BATCH)):
-        if batch_idx > 0:
+    try:
+        for batch_idx, i in enumerate(range(0, len(chunks), EMBED_BATCH)):
+            if batch_idx > 0:
+                _report(
+                    on_progress,
+                    status="running",
+                    stage="embedding",
+                    progress=15 + int(75 * i / len(chunks)),
+                    message=f"Pausing {RATE_LIMIT_PAUSE_SEC}s for API rate limit...",
+                    pages=len(docs),
+                    chunks_total=len(chunks),
+                    chunks_done=i,
+                )
+                time.sleep(RATE_LIMIT_PAUSE_SEC)
+
+            batch = chunks[i : i + EMBED_BATCH]
+            chunks_done = min(i + len(batch), len(chunks))
+            pct = 15 + int(75 * chunks_done / len(chunks))
+
             _report(
                 on_progress,
                 status="running",
                 stage="embedding",
-                progress=15 + int(75 * i / len(chunks)),
-                message=f"Pausing {RATE_LIMIT_PAUSE_SEC}s for API rate limit...",
+                progress=pct,
+                message=f"Embedding batch {batch_idx + 1}/{total_batches}...",
                 pages=len(docs),
                 chunks_total=len(chunks),
-                chunks_done=i,
+                chunks_done=chunks_done,
             )
-            time.sleep(RATE_LIMIT_PAUSE_SEC)
 
-        batch = chunks[i : i + EMBED_BATCH]
-        chunks_done = min(i + len(batch), len(chunks))
-        pct = 15 + int(75 * chunks_done / len(chunks))
-
-        _report(
-            on_progress,
-            status="running",
-            stage="embedding",
-            progress=pct,
-            message=f"Embedding batch {batch_idx + 1}/{total_batches}...",
-            pages=len(docs),
-            chunks_total=len(chunks),
-            chunks_done=chunks_done,
-        )
-
-        if db is None:
-            db = Chroma.from_documents(
-                batch, embedder, persist_directory=str(CHROMA_DIR)
-            )
-        else:
-            db.add_documents(batch)
+            if db is None:
+                db = Chroma.from_documents(
+                    batch, embedder, persist_directory=str(CHROMA_DIR)
+                )
+            else:
+                db.add_documents(batch)
+    finally:
+        close_chroma_store(db)
 
     _report(
         on_progress,
